@@ -320,10 +320,11 @@
     line-height: 1;
     color: #c44;
     font-weight: 400;
-    transition: transform 0.2s;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
   }
   .faq-item[open] summary::after {
-    transform: rotate(45deg);
+    transform: rotate(225deg) scale(1.3);
+    color: #4aae8c;
   }
   .faq-answer {
     font-size: 18px;
@@ -642,19 +643,27 @@
     background: #2a2a2a;
     color: #fff;
     text-decoration: none;
-    transition: transform 0.2s, background 0.2s;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s, box-shadow 0.3s;
   }
   .social-btn:hover {
-    transform: scale(1.1) rotate(-5deg);
+    transform: scale(1.2) rotate(-10deg) translateY(-6px);
     background: #c44;
+    box-shadow: 0 10px 20px rgba(196, 68, 68, 0.4);
   }
   .social-btn svg { width: 26px; height: 26px; fill: currentColor; }
 
   .footer-credit {
-    margin-top: 34px;
-    font-size: 14px;
-    color: rgba(255,255,255,0.5);
-    text-shadow: 1px 1px 0 rgba(0,0,0,0.4);
+    display: inline-block;
+    margin-top: 45px;
+    font-family: 'Kalam', cursive;
+    font-size: 18px;
+    color: #2a2a2a;
+    background: #fffdf5;
+    padding: 12px 28px;
+    box-shadow: 0 16px 32px rgba(0,0,0,0.15), 0 4px 8px rgba(0,0,0,0.1);
+    transform: rotate(2deg);
+    position: relative;
+    border-radius: 2px;
   }
 
   /* ═══════════════ RESPONSIVE (always fluid, container-scoped) ═══════════════ */
@@ -701,6 +710,100 @@
     .about-paper h2, .about-paper p { padding-left: 14px; }
     .countdown { gap: 6px; }
     .contact-paper { padding: 28px 20px 24px; }
+  }
+
+  /* ═══════════════ SCRAPBOOK AESTHETICS & MICRO-INTERACTIONS ═══════════════ */
+
+  /* 1. Organic Noise Overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.25;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  /* 2. Premium Taped-on Edge Effects */
+  .taped, .taped-alt { position: relative; }
+  .taped::after, .taped-alt::after {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 90px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-left: 1px dashed rgba(255, 255, 255, 0.4);
+    border-right: 1px dashed rgba(255, 255, 255, 0.4);
+    z-index: 20;
+    mix-blend-mode: hard-light;
+  }
+  .taped-alt::after {
+    transform: translateX(-50%) rotate(3deg);
+    background: rgba(255, 240, 200, 0.4);
+    width: 75px;
+  }
+
+  /* 3. Enhance Premium Shadows (Replacing flat shadows) */
+  .about-paper, .countdown-cell, .contact-paper, .faq-item {
+    box-shadow: 0 16px 32px rgba(0,0,0,0.15), 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  /* 4. Polaroid Lift Hover Animation */
+  .polaroid-lift {
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease !important;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>') 12 12, pointer;
+  }
+  .polaroid-lift:hover {
+    box-shadow: 0 45px 80px rgba(0,0,0,0.5), 0 15px 30px rgba(0,0,0,0.3) !important;
+    z-index: 50;
+  }
+
+  /* 5. Scroll Experience - Gentle Continuous Floating */
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--base-rot, 0deg)); }
+    50% { transform: translateY(-8px) rotate(calc(var(--base-rot, 0deg) + 1.5deg)); }
+  }
+  .float-on-view.in-view {
+    animation: float 6s ease-in-out infinite 0.8s;
+  }
+  
+  .btn-hack-fancy {
+    font-family: 'Kalam', cursive;
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    border: 2px dashed #ffe4e6;
+    padding: 18px 48px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(225, 29, 72, 0.4), inset 0 0 15px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transform: rotate(2deg);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s, filter 0.3s;
+    margin: 30px auto 10px;
+    display: inline-block;
+  }
+  .btn-hack-fancy:hover {
+    transform: rotate(-3deg) scale(1.1);
+    box-shadow: 0 15px 35px rgba(225, 29, 72, 0.6), inset 0 0 15px rgba(0,0,0,0.05);
+  }
+  
+  /* Shared Sticker Utilities */
+  .deco-sticker {
+    position: absolute;
+    z-index: 15;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
   }
 </style>
 </head>
@@ -757,6 +860,10 @@
       <div class="reveal">
         <div class="countdown-label">Applications close in…</div>
         <div class="countdown" id="countdown" aria-live="polite">
+        <!-- Complementary Yellow Star Sticker nearby -->
+        <div class="deco-sticker float-on-view in-view" style="position: absolute; right: 0%; top: -30px; width: 65px; transform: rotate(25deg); z-index: 10;">
+          <svg viewBox="0 0 100 100"><path d="M50 5 L61 35 L95 35 L67 55 L78 85 L50 67 L22 85 L33 55 L5 35 L39 35 Z" fill="#FBBF24" stroke="#D97706" stroke-width="4" stroke-linejoin="round"/></svg>
+        </div>
           <div class="countdown-cell"><div class="countdown-num" id="cd-days">--</div><div class="countdown-unit">Days</div></div>
           <div class="countdown-cell"><div class="countdown-num" id="cd-hours">--</div><div class="countdown-unit">Hours</div></div>
           <div class="countdown-cell"><div class="countdown-num" id="cd-mins">--</div><div class="countdown-unit">Mins</div></div>
@@ -768,6 +875,10 @@
     <!-- ═══ BRIEF (pink paper) ═══ -->
     <section class="section-brief">
       <div class="brief-paper reveal wiggle">
+        <!-- Complementary Pink Heart Sticker -->
+        <div class="deco-sticker float-on-view in-view" style="top: -20px; left: -30px; width: 60px; transform: rotate(-15deg); z-index: 10;">
+          <svg viewBox="0 0 100 100"><path d="M50 30 C50 30 45 10 25 10 C5 10 5 40 5 40 C5 60 50 90 50 90 C50 90 95 60 95 40 C95 40 95 10 75 10 C55 10 50 30 50 30 Z" fill="#F43F5E" stroke="#E11D48" stroke-width="4" stroke-linejoin="round"/></svg>
+        </div>
         <img src="assets/pink-paper-flower.png" alt="">
         <p>TritonHacks is a weekend-long highschool hackathon, aimed at providing equitable opportunities for students to learn CS by creating a project in teams of up to 4.</p>
       </div>
@@ -776,6 +887,10 @@
     <!-- ═══ ABOUT ═══ -->
     <section class="section-about">
       <div class="about-paper reveal">
+        <!-- Complementary Green Smiley Sticker -->
+        <div class="deco-sticker float-on-view in-view" style="top: -25px; left: 45%; width: 70px; transform: rotate(10deg); z-index: 10;">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#34D399" stroke="#059669" stroke-width="4"/><circle cx="35" cy="40" r="6" fill="#064E3B"/><circle cx="65" cy="40" r="6" fill="#064E3B"/><path d="M 30 60 Q 50 80 70 60" fill="none" stroke="#064E3B" stroke-width="6" stroke-linecap="round"/></svg>
+        </div>
         <!-- decorative paperclip -->
         <svg class="about-clip" viewBox="0 0 42 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M 21 4 Q 8 4 8 20 L 8 54 Q 8 66 21 66 Q 34 66 34 54 L 34 22 Q 34 14 26 14 Q 18 14 18 22 L 18 50"
@@ -839,6 +954,25 @@
       </div>
     </section>
 
+    <!-- ═══ BOTTOM SIGN UP SECTION ═══ -->
+    <section class="section-signup section-bottom-signup" style="margin: 40px auto; padding: 20px 0; transform: scale(0.9);">
+      <div class="signup-collage" style="justify-content: space-around;">
+        <div class="grid-paper-wrap reveal delay-1" style="transform: rotate(5deg) translateY(20px);">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdn-wfh-dnBbPzdnbcr4O9uumPk-QdjhyfetRPX-u5o9BEoYw/viewform" target="_blank" rel="noopener">
+            <img src="assets/grid-paper.png" alt="">
+            <span class="grid-washi"></span>
+            <div class="sign-up-here">Sign up here!</div>
+          </a>
+        </div>
+        <a class="deadline-badge reveal delay-2" style="position: relative; right: auto; top: auto; transform: rotate(-8deg);" href="https://docs.google.com/forms/d/e/1FAIpQLSdn-wfh-dnBbPzdnbcr4O9uumPk-QdjhyfetRPX-u5o9BEoYw/viewform" target="_blank" rel="noopener">
+          <svg class="burst" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="110,0 128,62 178,24 172,88 218,78 180,130 216,172 158,158 172,218 118,172 90,220 72,160 18,198 36,140 0,120 52,92 10,54 68,60 60,0 100,56" fill="#4aae8c" stroke="#1d5140" stroke-width="1.5" stroke-linejoin="miter"/>
+          </svg>
+          <div class="text">Sign&nbsp;up<br>deadline:<br>May 1st<br>11:59pm</div>
+        </a>
+      </div>
+    </section>
+
     <!-- ═══ CONTACT ═══ -->
     <section class="section-contact">
       <div class="contact-paper reveal">
@@ -857,10 +991,28 @@
             </svg>
           </a>
         </div>
+        <div style="text-align: center; margin-top: 30px;">
+          <button id="btn-hack" class="btn-hack-fancy polaroid-lift float-on-view in-view">🧨 DO NOT PRESS 🧨</button>
+        </div>
       </div>
-      <div class="footer-credit">© TritonHacks 2026 · UC San Diego</div>
+      <div class="footer-credit taped-alt polaroid-lift float-on-view in-view">© TritonHacks 2026 · UC San Diego</div>
     </section>
 
+    <!-- ═══ DECORATIVE BACKGROUND STICKERS ═══ -->
+    <!-- Left Margin -->
+    <div class="deco-sticker polaroid-lift float-on-view in-view" style="top: 5%; left: -8%; width: 75px; transform: rotate(-15deg);"><svg viewBox="0 0 100 100"><path d="M50 5 L61 35 L95 35 L67 55 L78 85 L50 67 L22 85 L33 55 L5 35 L39 35 Z" fill="#FBBF24" stroke="#D97706" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    <div class="deco-sticker polaroid-lift float-on-view in-view" style="top: 18%; left: 4%; width: 85px; transform: rotate(12deg);"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#34D399" stroke="#059669" stroke-width="4"/><circle cx="35" cy="40" r="6" fill="#064E3B"/><circle cx="65" cy="40" r="6" fill="#064E3B"/><path d="M 30 60 Q 50 80 70 60" fill="none" stroke="#064E3B" stroke-width="6" stroke-linecap="round"/></svg></div>
+    <div class="deco-sticker polaroid-lift float-on-view in-view" style="top: 32%; left: -5%; width: 65px; transform: rotate(-25deg);"><svg viewBox="0 0 100 100"><path d="M10 50 Q30 20 50 50 T90 50" fill="none" stroke="#6366F1" stroke-width="8" stroke-linecap="round"/></svg></div>
+    <div class="deco-sticker polaroid-lift float-on-view in-view" style="top: 48%; left: 2%; width: 90px; transform: rotate(20deg);"><svg viewBox="0 0 100 100"><path d="M50 30 C50 30 45 10 25 10 C5 10 5 40 5 40 C5 60 50 90 50 90 C50 90 95 60 95 40 C95 40 95 10 75 10 C55 10 50 30 50 30 Z" fill="#F43F5E" stroke="#E11D48" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    <div class="deco-sticker polaroid-lift float-on-view in-view" style="top: 75%; left: -4%; width: 70px; transform: rotate(5deg);"><svg viewBox="0 0 100 100"><path d="M50 5 L61 35 L95 35 L67 55 L78 85 L50 67 L22 85 L33 55 L5 35 L39 35 Z" fill="#FBBF24" stroke="#D97706" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    <div class="deco-sticker polaroid-lift float-on-view in-view" style="top: 92%; left: 0%; width: 60px; transform: rotate(-10deg);"><svg viewBox="0 0 100 100"><path d="M10 50 Q30 20 50 50 T90 50" fill="none" stroke="#6366F1" stroke-width="8" stroke-linecap="round"/></svg></div>
+
+    <!-- Right Margin -->
+    <div class="deco-sticker polaroid-lift float-on-view in-view" style="top: 12%; right: -3%; width: 80px; transform: rotate(25deg);"><svg viewBox="0 0 100 100"><path d="M50 30 C50 30 45 10 25 10 C5 10 5 40 5 40 C5 60 50 90 50 90 C50 90 95 60 95 40 C95 40 95 10 75 10 C55 10 50 30 50 30 Z" fill="#F43F5E" stroke="#E11D48" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    <div class="deco-sticker polaroid-lift float-on-view in-view" style="top: 25%; right: 5%; width: 65px; transform: rotate(-15deg);"><svg viewBox="0 0 100 100"><path d="M50 5 L61 35 L95 35 L67 55 L78 85 L50 67 L22 85 L33 55 L5 35 L39 35 Z" fill="#FBBF24" stroke="#D97706" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    <div class="deco-sticker polaroid-lift float-on-view in-view" style="top: 45%; right: -6%; width: 85px; transform: rotate(12deg);"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#34D399" stroke="#059669" stroke-width="4"/><circle cx="35" cy="40" r="6" fill="#064E3B"/><circle cx="65" cy="40" r="6" fill="#064E3B"/><path d="M 30 60 Q 50 80 70 60" fill="none" stroke="#064E3B" stroke-width="6" stroke-linecap="round"/></svg></div>
+    <div class="deco-sticker polaroid-lift float-on-view in-view" style="top: 65%; right: 2%; width: 75px; transform: rotate(-20deg);"><svg viewBox="0 0 100 100"><path d="M10 50 Q30 20 50 50 T90 50" fill="none" stroke="#6366F1" stroke-width="8" stroke-linecap="round"/></svg></div>
+    <div class="deco-sticker polaroid-lift float-on-view in-view" style="top: 85%; right: -2%; width: 70px; transform: rotate(10deg);"><svg viewBox="0 0 100 100"><path d="M50 30 C50 30 45 10 25 10 C5 10 5 40 5 40 C5 60 50 90 50 90 C50 90 95 60 95 40 C95 40 95 10 75 10 C55 10 50 30 50 30 Z" fill="#F43F5E" stroke="#E11D48" stroke-width="4" stroke-linejoin="round"/></svg></div>
   </div>
 </div>
 
@@ -900,11 +1052,218 @@
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('in-view');
-        observer.unobserve(entry.target);
+      } else {
+        entry.target.classList.remove('in-view');
       }
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ═══ POLAROID LIFT HOVER ═══
+  const polaroidItems = document.querySelectorAll('.about-paper, .countdown-cell, .contact-paper, .faq-item, .brief-paper');
+  
+  polaroidItems.forEach(el => {
+    el.classList.add('polaroid-lift');
+    
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left; 
+      const y = e.clientY - rect.top; 
+      
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      
+      // Calculate tilt based on cursor position (-15deg to 15deg for EXTREME interactivity)
+      const rotateX = ((y - centerY) / centerY) * -15; 
+      const rotateY = ((x - centerX) / centerX) * 15;
+      
+      el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.15, 1.15, 1.15)`;
+    });
+    
+    el.addEventListener('mouseleave', () => {
+      // Revert to CSS assigned transform
+      el.style.transform = ''; 
+    });
+  });
+
+  // ═══ GLOBAL PARALLAX EFFECT ═══
+  document.addEventListener('mousemove', (e) => {
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+    // Shift background cork organically
+    document.body.style.backgroundPosition = `calc(50% + ${x * 40}px) calc(50% + ${y * 40}px)`;
+  });
+
+  // ═══ EXTREME SCROLL EXPERIENCE ═══
+  const heroImg = document.querySelector('.section-hero img');
+  const stageEl = document.querySelector('.stage');
+  stageEl.style.transition = 'transform 0.15s ease-out';
+  stageEl.style.transformOrigin = '50% 50%';
+
+  let lastScrollY = window.scrollY;
+  let ticking = false;
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        const scrolled = window.scrollY;
+        
+        // 1. Hero True Parallax depth
+        if (scrolled < 1200) {
+          heroImg.style.transform = `translateY(${scrolled * 0.28}px) rotate(${scrolled * 0.011}deg)`;
+        }
+
+        // 2. Physical Momentum Bend (Skews the board based on scroll speed)
+        const velocity = scrolled - lastScrollY;
+        if (Math.abs(velocity) > 2) {
+          const skew = Math.max(-4, Math.min(4, velocity * -0.06));
+          stageEl.style.transform = `skewY(${skew}deg)`;
+          
+          clearTimeout(stageEl.skewTimer);
+          stageEl.skewTimer = setTimeout(() => {
+            stageEl.style.transform = `skewY(0deg)`;
+          }, 150);
+        }
+        
+        lastScrollY = scrolled;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  // ═══ EASTER EGG: BACKGROUND STICKER BOMBER ═══
+  const stickers = [
+    `<svg viewBox="0 0 100 100"><path d="M50 5 L61 35 L95 35 L67 55 L78 85 L50 67 L22 85 L33 55 L5 35 L39 35 Z" fill="#FBBF24" stroke="#D97706" stroke-width="4" stroke-linejoin="round"/></svg>`,
+    `<svg viewBox="0 0 100 100"><path d="M50 30 C50 30 45 10 25 10 C5 10 5 40 5 40 C5 60 50 90 50 90 C50 90 95 60 95 40 C95 40 95 10 75 10 C55 10 50 30 50 30 Z" fill="#F43F5E" stroke="#E11D48" stroke-width="4" stroke-linejoin="round"/></svg>`,
+    `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#34D399" stroke="#059669" stroke-width="4"/><circle cx="35" cy="40" r="6" fill="#064E3B"/><circle cx="65" cy="40" r="6" fill="#064E3B"/><path d="M 30 60 Q 50 80 70 60" fill="none" stroke="#064E3B" stroke-width="6" stroke-linecap="round"/></svg>`,
+    `<svg viewBox="0 0 100 100"><path d="M10 50 Q30 20 50 50 T90 50" fill="none" stroke="#6366F1" stroke-width="8" stroke-linecap="round"/></svg>`
+  ];
+
+  function dropSticker(x, y) {
+    const sticker = document.createElement('div');
+    sticker.innerHTML = stickers[Math.floor(Math.random() * stickers.length)];
+    const size = 30 + Math.random() * 50; 
+    const rot = (Math.random() - 0.5) * 60; 
+    
+    Object.assign(sticker.style, {
+      position: 'fixed', left: (x - size/2) + 'px', top: (y - size/2) + 'px',
+      width: size + 'px', height: size + 'px', transform: `scale(0.1) rotate(${rot}deg)`,
+      transition: 'transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 3s ease', zIndex: '9000',
+      pointerEvents: 'none', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))'
+    });
+
+    document.body.appendChild(sticker);
+    requestAnimationFrame(() => { sticker.style.transform = `scale(1) rotate(${rot}deg)`; });
+    
+    // Fade out and remove to prevent clutter
+    setTimeout(() => {
+      sticker.style.opacity = '0';
+      setTimeout(() => sticker.remove(), 3000);
+    }, 3000);
+  }
+
+  document.addEventListener('click', (e) => {
+    // Only place on the board itself, not on interactable elements
+    if (e.target && e.target.closest && e.target.closest('a, button, details, .polaroid-lift')) return;
+    dropSticker(e.clientX, e.clientY);
+  });
+
+  // ═══ EASTER EGG: NEON HIGHLIGHTER PEN (Hold Shift) ═══
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:9500;mix-blend-mode:multiply;';
+  document.body.appendChild(canvas);
+  let ctx = canvas.getContext('2d');
+  
+  function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+
+  const neonColors = ['#f472b6', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'];
+  let penColor = neonColors[0];
+
+  let isDrawing = false; let lastX = 0; let lastY = 0;
+  document.addEventListener('mousedown', (e) => { 
+    if (e.shiftKey) { 
+      isDrawing = true; lastX = e.clientX; lastY = e.clientY; 
+      penColor = neonColors[Math.floor(Math.random() * neonColors.length)];
+    }
+  });
+  document.addEventListener('mousemove', (e) => {
+    if (isDrawing && e.shiftKey) {
+      ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(e.clientX, e.clientY);
+      ctx.strokeStyle = penColor; ctx.globalAlpha = 0.6; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.stroke(); lastX = e.clientX; lastY = e.clientY;
+    } else { isDrawing = false; }
+  });
+  document.addEventListener('mouseup', () => { isDrawing = false; });
+  
+  // Slowly fade the marker ink over time
+  setInterval(() => {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(255,255,255,0.03)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.globalCompositeOperation = 'source-over';
+  }, 100);
+
+  // ═══ EASTER EGG: TYPING "HACK" OR BUTTON CLICK ═══
+  function triggerHack() {
+    const stage = document.querySelector('.stage');
+    
+    // Board shake animation
+    let shakeCount = 0;
+    stage.style.transition = 'none';
+    const shakedown = setInterval(() => {
+      stage.style.transform = `translate(${(Math.random()-0.5)*30}px, ${(Math.random()-0.5)*30}px) rotate(${(Math.random()-0.5)*8}deg)`;
+      shakeCount++;
+      if(shakeCount > 12) { 
+        clearInterval(shakedown); 
+        stage.style.transform = ''; 
+        stage.style.transition = 'transform 0.15s ease-out'; 
+      }
+    }, 50);
+    
+    // Rapid sticker burst
+    for(let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        dropSticker(
+          window.innerWidth * 0.1 + Math.random() * (window.innerWidth * 0.8), 
+          window.innerHeight * 0.1 + Math.random() * (window.innerHeight * 0.8)
+        );
+      }, i * 40);
+    }
+  }
+
+  document.getElementById('btn-hack').addEventListener('click', triggerHack);
+
+  let konami = '';
+  document.addEventListener('keydown', (e) => {
+    konami += e.key.toLowerCase();
+    if (konami.length > 4) konami = konami.substring(konami.length - 4);
+    if (konami === 'hack') {
+      triggerHack();
+      konami = '';
+    }
+  });
+
+  // ═══ TAPE EFFECT AUTO-APPLY ═══
+  // Randomly tape elements to make it feel organic, strictly excluding the individual/team FAQ
+  const tapedItems = document.querySelectorAll('.faq-item, .countdown-cell, .brief-paper');
+  tapedItems.forEach(el => {
+    if (el.textContent.includes('Do I work individually or with a team')) return;
+
+    if(Math.random() > 0.1) {
+      el.classList.add(Math.random() > 0.5 ? 'taped' : 'taped-alt');
+    }
+  });
+
+  // ═══ FLOAT ON VIEW PROGRESSIVE ENHANCEMENT ═══
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    // Exclude items that already wiggle constantly
+    if(!el.classList.contains('wiggle')) {
+      el.style.setProperty('--base-rot', (i % 2 === 0 ? '-1.5deg' : '1.5deg'));
+      el.classList.add('float-on-view');
+    }
+  });
 </script>
 </body>
 </html>
